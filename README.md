@@ -11,9 +11,9 @@ commit/push, and pull on the other machines. Sometimes - re-bootstrap.
 ## Install
 
 ```shell
-git clone <this-repo> ~/.dotfiles && cd ~/.dotfiles
-./install-githooks.sh # one-shot (do this right after clone)
-./bootstrap.sh        # apply everything
+git clone git@github.com:tarampampam/.dotfiles.git ~/.dotfiles
+~/.dotfiles/install-githooks.sh # one-shot (do this right after clone)
+~/.dotfiles/bootstrap.sh        # apply everything
 ```
 
 Everything personal (git identity, ssh hosts and keys, local overrides) stays in untracked local files that bootstrap
