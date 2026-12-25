@@ -1,0 +1,32 @@
+## IDEs
+/.idea
+/.vscode
+/.fleet
+*.swp
+*~
+
+## OS cruft
+.DS_Store
+Desktop.ini
+Thumbs.db
+._*
+.Spotlight-V100
+.Trashes
+
+## AI shit
+/.copilot
+/.github/copilot*
+/.cursor
+/.claude
+/.windsurf
+/.aider*
+/.gemini
+
+## Local env / secrets
+.env
+*.env
+.envrc.local
+
+## Temp dirs & trash
+/temp
+/tmp

@@ -1,0 +1,5 @@
+# this file contains your local (non-tracked) ssh config options.
+# feel free to keep sensitive information in this file, and BACKUP it somewhere safe.
+
+# everyday key
+#IdentityFile ~/.ssh/id_ed25519

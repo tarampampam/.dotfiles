@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+set -eu
+
+version='8.30.1' # https://github.com/gitleaks/gitleaks/releases
+baseUrl='https://github.com/gitleaks/gitleaks/releases/download'
+binPath="$(git rev-parse --absolute-git-dir)/bin/gitleaks"
+
+if [ ! -x "$binPath" ]; then
+	case "$(uname -m)" in
+		x86_64) file="gitleaks_${version}_linux_x64.tar.gz" ;;
+		aarch64) file="gitleaks_${version}_linux_arm64.tar.gz" ;;
+		*) echo "pre-commit: unsupported arch $(uname -m)" >&2; exit 1 ;;
+	esac
+
+	echo "pre-commit: fetching gitleaks ${version}..." >&2
+	mkdir -p "$(dirname "$binPath")"
+	curl -fsSL "${baseUrl}/v${version}/${file}" | tar -xz -C "$(dirname "$binPath")" gitleaks
+	chmod +x "$binPath"
+fi
+
+exec "$binPath" git --staged --no-banner --no-color --verbose

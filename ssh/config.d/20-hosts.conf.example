@@ -1,0 +1,8 @@
+# this file contains your local (non-tracked) ssh configuration for hosts.
+# feel free to keep sensitive information in this file, and BACKUP it somewhere safe.
+
+#Host host-alias
+#	HostName 1.2.3.4
+#	Port 1234
+#	User white-rabbit
+#	IdentityFile ~/.ssh/id_ed25519

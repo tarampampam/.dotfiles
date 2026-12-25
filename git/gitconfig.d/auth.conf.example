@@ -1,0 +1,68 @@
+[gpg]
+	# key format to use when signing (default is "openpgp"; other possible values - "x509", "ssh")
+	format = ssh
+
+[commit]
+	# all commits should be GPG signed
+	gpgsign = true
+
+[tag]
+	# all tags should be GPG signed
+	gpgsign = true
+
+#[user]
+#	name = Paramtamtam
+#	email = 7326800+tarampampam@users.noreply.github.com
+#	signingKey = ~/.ssh/id_ed25519.pub
+
+#[core]
+#	sshCommand = ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes
+
+# recipes - uncomment what you use. each identity is a sibling file holding ONLY the overrides, e.g.:
+#
+#		# file: ~/.gitconfig.d/auth.gitlab.conf:
+#		#[user]
+#		#	email = 1198525-tarampampam@users.noreply.gitlab.com
+#		#	signingKey = ~/.ssh/id_gitlab.pub
+#		#[core]
+#		#	sshCommand = ssh -i ~/.ssh/id_gitlab -o IdentitiesOnly=yes
+
+# gitlab.com, personal - by local path, or ssh/https remote
+#[includeIf "gitdir:~/programming/gitlab/"]
+#	path = ~/.gitconfig.d/auth.gitlab.conf
+#[includeIf "hasconfig:remote.*.url:*gitlab.com:*/**"]
+#	path = ~/.gitconfig.d/auth.gitlab.conf
+#[includeIf "hasconfig:remote.*.url:*//gitlab.com/**"]
+#	path = ~/.gitconfig.d/auth.gitlab.conf
+
+# github.com, work org <org> - path, or org-scoped remote (<org> = first path segment)
+#[includeIf "gitdir:~/programming/work/github-<org>/"]
+#	path = ~/.gitconfig.d/auth.github-<org>.conf
+#[includeIf "hasconfig:remote.*.url:*github.com:<org>/**"]
+#	path = ~/.gitconfig.d/auth.github-<org>.conf
+#[includeIf "hasconfig:remote.*.url:*//github.com/<org>/**"]
+#	path = ~/.gitconfig.d/auth.github-<org>.conf
+
+# gitlab.com, work org <org> - keep below the personal gitlab block so org wins
+#[includeIf "gitdir:~/programming/work/gitlab-<org>/"]
+#	path = ~/.gitconfig.d/auth.gitlab-<org>.conf
+#[includeIf "hasconfig:remote.*.url:*gitlab.com:<org>/**"]
+#	path = ~/.gitconfig.d/auth.gitlab-<org>.conf
+#[includeIf "hasconfig:remote.*.url:*//gitlab.com/<org>/**"]
+#	path = ~/.gitconfig.d/auth.gitlab-<org>.conf
+
+# archlinux.org, AUR
+#[includeIf "gitdir:~/programming/aur/"]
+#	path = ~/.gitconfig.d/auth.aur.conf
+#[includeIf "hasconfig:remote.*.url:ssh://aur@aur.archlinux.org/**"]
+#	path = ~/.gitconfig.d/auth.aur.conf
+#[includeIf "hasconfig:remote.*.url:https://aur.archlinux.org/**"]
+#	path = ~/.gitconfig.d/auth.aur.conf
+
+# self-hosted gitea at <host> - by path, or ssh/https remote
+#[includeIf "gitdir:~/programming/gitea/"]
+#	path = ~/.gitconfig.d/auth.gitea-<host>.conf
+#[includeIf "hasconfig:remote.*.url:*<host>:*/**"]
+#	path = ~/.gitconfig.d/auth.gitea-<host>.conf
+#[includeIf "hasconfig:remote.*.url:*//<host>/**"]
+#	path = ~/.gitconfig.d/auth.gitea-<host>.conf
