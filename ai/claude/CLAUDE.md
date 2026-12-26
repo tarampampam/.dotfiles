@@ -52,6 +52,11 @@
 
 - Put EVERY temp / scratch file you create under `./tmp/ai_shit/$CLAUDE_CODE_SESSION_ID/` (relative to the repo root).
   `mkdir -p` it first. NEVER drop ad-hoc files directly in `/tmp`, the repo root, or anywhere else.
+- NEVER write to `/tmp` or any system / shared / home dir - not even indirectly. Subprocesses (pip, npm, build
+  tools, etc.) default to `TMPDIR=/tmp` and their own caches under `~` (`~/.cache/...`) - before running ANY command
+  make sure to override those defaults and redirect them into the session scratch dir, e.g.
+  `TMPDIR=./tmp/ai_shit/$CLAUDE_CODE_SESSION_ID PIP_CACHE_DIR=./tmp/ai_shit/$CLAUDE_CODE_SESSION_ID/cache <cmd>`.
+  Writing anywhere outside the project scratch dir without explicit approval is forbidden.
 - `./tmp` and `./temp` are git-ignored by convention; if a new repo lacks that, add it.
 - This per-session dir may be auto-wiped by hooks on session start AND end - don't expect scratch to survive across
   sessions.
